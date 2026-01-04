@@ -9,22 +9,19 @@ import SwiftUI
 
 struct SearchView: View {
     let columns = Array(repeating: GridItem(.flexible()), count: 3)
+    let image = UIImage(named: "Jaws112")!
 
       var body: some View {
           ScrollView {
-              LazyVGrid(columns: columns, spacing: 16) {
+              LazyVGrid(columns: columns, spacing: 8) {
                   ForEach(0x1f600...0x1f679, id: \.self) { value in
                       VStack(spacing: 8) {
-                          Text(String(format: "%X", value))
-                              .font(.caption)
-
-                          Text(emoji(value))
-                              .font(.largeTitle)
-                          
-                          Spacer()
+                          Image(uiImage: image)
+                              .resizable()
+                              .scaledToFit()
                       }
                       .frame(maxWidth: .infinity)
-                      .aspectRatio(3.0 / 5.0, contentMode: .fit)
+                      .aspectRatio(2.0 / 3.0, contentMode: .fit)
                       .background(.blue)
                       .cornerRadius(8)
                       .onTapGesture {
