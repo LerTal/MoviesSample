@@ -6,12 +6,17 @@
 //
 
 import SwiftUI
+internal import Combine
 
 @main
 struct MoviesSampleApp: App {
+    @StateObject var appCoordinator = AppCoordinator()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+//            ContentView()
+            
+            CoordinatorView(appCoordinator: appCoordinator)
         }
     }
 }

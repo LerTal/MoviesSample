@@ -1,18 +1,18 @@
+////
+////  ContentView.swift
+////  MoviesSample
+////
+////  Created by Tal L on 04/01/2026.
+////
 //
-//  ContentView.swift
-//  MoviesSample
+//import SwiftUI
 //
-//  Created by Tal L on 04/01/2026.
+//struct ContentView: View {
+//    var body: some View {
+//        MainView()
+//    }
+//}
 //
-
-import SwiftUI
-
-struct ContentView: View {
-    var body: some View {
-        MainView()
-    }
-}
-
-#Preview {
-    ContentView()
-}
+//#Preview {
+//    ContentView()
+//}

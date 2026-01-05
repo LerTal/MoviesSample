@@ -10,9 +10,11 @@ internal import Combine
 
 class TitleDetailViewModelImpl: TitleDetailViewModel {
     @Published var title: Title
+    private let coordinator: TabCoordinator
     
-    init(title: Title) {
+    init(title: Title, coordinator: TabCoordinator) {
         self.title = title
+        self.coordinator = coordinator
     }
     
     func back() {
@@ -27,7 +29,7 @@ protocol TitleDetailViewModel: ObservableObject {
 }
 
 struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
-    @ObservedObject var viewModel: ViewModel
+    @StateObject var viewModel: ViewModel
     let image = UIImage(named: "Jaws112")!
     
     var body: some View {
@@ -54,5 +56,9 @@ struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
 }
 
 #Preview {
-    TitleDetailView(viewModel: TitleDetailViewModelImpl(title: Title.samples[3]))
+    let viewModel = TitleDetailViewModelImpl(
+        title: Title.samples[3],
+        coordinator: TabCoordinator(appCoordinator: .init())
+    )
+    TitleDetailView(viewModel: viewModel)
 }

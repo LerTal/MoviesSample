@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Title: Identifiable {
+struct Title: Identifiable, Hashable {
     let id: String
     let title: String
     let year: Int

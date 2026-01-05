@@ -11,7 +11,10 @@ internal import Combine
 class UpcomingViewModelImpl: UpcomingViewModel {
     @Published var titles: [Title] = []
     
-    init() {
+    private let coordinator: TabCoordinator
+    
+    init(coordinator: TabCoordinator) {
+        self.coordinator = coordinator
         fetchUpcomingTitles()
     }
     
@@ -31,7 +34,7 @@ protocol UpcomingViewModel: ObservableObject {
 }
 
 struct UpcomingView<ViewModel: UpcomingViewModel>: View {
-    @ObservedObject var viewModel: ViewModel
+    @StateObject var viewModel: ViewModel
     
     var body: some View {
         List(viewModel.titles) { title in
@@ -72,5 +75,8 @@ struct UpcomingView<ViewModel: UpcomingViewModel>: View {
 }
 
 #Preview {
-    UpcomingView(viewModel: UpcomingViewModelImpl())
+    let viewModel = UpcomingViewModelImpl(
+        coordinator: TabCoordinator(appCoordinator: .init())
+    )
+    UpcomingView(viewModel: viewModel)
 }

@@ -19,7 +19,10 @@ class HomeViewModelImpl: HomeViewModel {
     @Published var topRatedMovies: [Title] = []
     @Published var topRatedTVShows: [Title] = []
     
-    init() {
+    private let coordinator: TabCoordinator
+    
+    init(coordinator: TabCoordinator) {
+        self.coordinator = coordinator
         fetchData()
     }
     
@@ -32,18 +35,27 @@ class HomeViewModelImpl: HomeViewModel {
     
     func didSelectTrendingMovie(_ title: Title) {
         print("\(#function) - \(title.title)")
+        do {
+            try coordinator.push(.titleDetails(title: title))
+        }
+        catch {
+            print(error)
+        }
     }
     
     func didSelectTrendingTVShows(_ title: Title) {
         print("\(#function) - \(title.title)")
+        try? coordinator.push(.titleDetails(title: title))
     }
     
     func didSelectTopRatedMovies(_ title: Title) {
         print("\(#function) - \(title.title)")
+        try? coordinator.push(.titleDetails(title: title))
     }
     
     func didSelectTopRatedTVShows(_ title: Title) {
         print("\(#function) - \(title.title)")
+        try? coordinator.push(.titleDetails(title: title))
     }
 }
 
@@ -66,7 +78,7 @@ protocol HomeViewModel: ObservableObject {
 
 struct HomeView<ViewModel: HomeViewModel>: View {
     private let sectionSpacing: CGFloat = 25
-    @ObservedObject var viewModel: ViewModel
+    @StateObject var viewModel: ViewModel
     
     var body: some View {
         ScrollView {
@@ -139,5 +151,6 @@ struct HorizontalListView: View {
 }
 
 #Preview {
-    HomeView(viewModel: HomeViewModelImpl())
+    let viewModel = HomeViewModelImpl(coordinator: TabCoordinator(appCoordinator: .init()))
+    HomeView(viewModel: viewModel)
 }

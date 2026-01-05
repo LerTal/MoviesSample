@@ -11,7 +11,10 @@ internal import Combine
 class SearchViewModelImpl: SearchViewModel {
     @Published var titles: [Title] = []
     
-    init() {
+    private let coordinator: TabCoordinator
+    
+    init(coordinator: TabCoordinator) {
+        self.coordinator = coordinator
         fetchTitles()
     }
     
@@ -38,7 +41,7 @@ protocol SearchViewModel: ObservableObject {
 struct SearchView<ViewModel: SearchViewModel>: View {
     let columns = Array(repeating: GridItem(.flexible()), count: 3)
     let image = UIImage(named: "Jaws112")!
-    @ObservedObject var viewModel: ViewModel
+    @StateObject var viewModel: ViewModel
     
     var body: some View {
         ScrollView {
@@ -64,5 +67,6 @@ struct SearchView<ViewModel: SearchViewModel>: View {
 }
 
 #Preview {
-    SearchView(viewModel: SearchViewModelImpl())
+    let viewModel = SearchViewModelImpl(coordinator: TabCoordinator(appCoordinator: .init()))
+    SearchView(viewModel: viewModel)
 }
