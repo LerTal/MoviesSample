@@ -8,7 +8,17 @@
 import SwiftUI
 internal import Combine
 
-class HomeViewModelImpl: HomeViewModel {
+class MockHomeViewCoordinator: HomeViewCoordinator {
+    func didSelectTitle(_ title: Title) {
+        print("Selected title: \(title.title)")
+    }
+}
+
+protocol HomeViewCoordinator: AnyObject {
+    func didSelectTitle(_ title: Title)
+}
+
+class MockHomeViewModel: HomeViewModel {
     @Published var trendingMoviesTitle: String = "Trending Movies"
     @Published var trendingTVShowsTitle: String = "Trending TV Shows"
     @Published var topRatedMoviesTitle: String = "Top Rated Movies"
@@ -19,9 +29,9 @@ class HomeViewModelImpl: HomeViewModel {
     @Published var topRatedMovies: [Title] = []
     @Published var topRatedTVShows: [Title] = []
     
-    private let coordinator: TabCoordinator
+    private let coordinator: HomeViewCoordinator
     
-    init(coordinator: TabCoordinator) {
+    init(coordinator: HomeViewCoordinator = MockHomeViewCoordinator()) {
         self.coordinator = coordinator
         fetchData()
     }
@@ -34,28 +44,61 @@ class HomeViewModelImpl: HomeViewModel {
     }
     
     func didSelectTrendingMovie(_ title: Title) {
-        print("\(#function) - \(title.title)")
-        do {
-            try coordinator.push(.titleDetails(title: title))
-        }
-        catch {
-            print(error)
-        }
+        coordinator.didSelectTitle(title)
     }
     
     func didSelectTrendingTVShows(_ title: Title) {
-        print("\(#function) - \(title.title)")
-        try? coordinator.push(.titleDetails(title: title))
+        coordinator.didSelectTitle(title)
     }
     
     func didSelectTopRatedMovies(_ title: Title) {
-        print("\(#function) - \(title.title)")
-        try? coordinator.push(.titleDetails(title: title))
+        coordinator.didSelectTitle(title)
     }
     
     func didSelectTopRatedTVShows(_ title: Title) {
-        print("\(#function) - \(title.title)")
-        try? coordinator.push(.titleDetails(title: title))
+        coordinator.didSelectTitle(title)
+    }
+}
+
+class HomeViewModelImpl: HomeViewModel {
+    @Published var trendingMoviesTitle: String = "Trending Movies"
+    @Published var trendingTVShowsTitle: String = "Trending TV Shows"
+    @Published var topRatedMoviesTitle: String = "Top Rated Movies"
+    @Published var topRatedTVShowsTitle: String = "Top Rated TV Shows"
+    
+    @Published var trendingMovies: [Title] = []
+    @Published var trendingTVShows: [Title] = []
+    @Published var topRatedMovies: [Title] = []
+    @Published var topRatedTVShows: [Title] = []
+    
+    private let coordinator: HomeViewCoordinator
+    
+    init(coordinator: HomeViewCoordinator) {
+        self.coordinator = coordinator
+        fetchData() // TODO: make real fetch
+    }
+    
+    func fetchData() {
+        trendingMovies = Title.samples
+        trendingTVShows = Title.samples
+        topRatedMovies = Title.samples
+        topRatedTVShows = Title.samples
+    }
+    
+    func didSelectTrendingMovie(_ title: Title) {
+        coordinator.didSelectTitle(title)
+    }
+    
+    func didSelectTrendingTVShows(_ title: Title) {
+        coordinator.didSelectTitle(title)
+    }
+    
+    func didSelectTopRatedMovies(_ title: Title) {
+        coordinator.didSelectTitle(title)
+    }
+    
+    func didSelectTopRatedTVShows(_ title: Title) {
+        coordinator.didSelectTitle(title)
     }
 }
 
@@ -151,6 +194,5 @@ struct HorizontalListView: View {
 }
 
 #Preview {
-    let viewModel = HomeViewModelImpl(coordinator: TabCoordinator(appCoordinator: .init()))
-    HomeView(viewModel: viewModel)
+    HomeView(viewModel: MockHomeViewModel())
 }

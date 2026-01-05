@@ -8,12 +8,45 @@
 import SwiftUI
 internal import Combine
 
+class MockSearchViewCoordinator: SearchViewCoordinator {
+    func didSelectTitle(_ title: Title) {
+        print("Selected title: \(title.title)")
+    }
+}
+
+protocol SearchViewCoordinator: AnyObject {
+    func didSelectTitle(_ title: Title)
+}
+
+class MockSearchViewModel: SearchViewModel {
+    @Published var titles: [Title] = []
+    
+    private let coordinator: SearchViewCoordinator
+    
+    init(coordinator: SearchViewCoordinator = MockSearchViewCoordinator()) {
+        self.coordinator = coordinator
+        fetchTitles()
+    }
+    
+    func fetchTitles() {
+        titles = Title.samples
+    }
+    
+    func didSelectTitle(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+    
+    func search(for text: String) {
+        print("\(#function) - \(text)")
+    }
+}
+
 class SearchViewModelImpl: SearchViewModel {
     @Published var titles: [Title] = []
     
-    private let coordinator: TabCoordinator
+    private let coordinator: SearchViewCoordinator
     
-    init(coordinator: TabCoordinator) {
+    init(coordinator: SearchViewCoordinator) {
         self.coordinator = coordinator
         fetchTitles()
     }
@@ -67,6 +100,5 @@ struct SearchView<ViewModel: SearchViewModel>: View {
 }
 
 #Preview {
-    let viewModel = SearchViewModelImpl(coordinator: TabCoordinator(appCoordinator: .init()))
-    SearchView(viewModel: viewModel)
+    SearchView(viewModel: MockSearchViewModel())
 }

@@ -36,15 +36,6 @@ enum Tab: String, CaseIterable {
     }
 }
 
-//protocol Coordinator: AnyObject {
-//    associatedtype RouteType: Hashable & Identifiable
-//    var path: NavigationPath { get set }
-//    
-//    func push(_ route: RouteType) throws
-//    func pop() throws
-//}
-
-
 class AppCoordinator: ObservableObject {
     @Published var selectedTab: Tab = .home
     
@@ -63,7 +54,7 @@ class AppCoordinator: ObservableObject {
     }
 }
 
-class TabCoordinator: ObservableObject {
+class TabCoordinator: ObservableObject, HomeViewCoordinator, UpcomingViewCoordinator, SearchViewCoordinator {
     @Published var path = NavigationPath()
     @Published var sheet: Route?
     
@@ -72,21 +63,26 @@ class TabCoordinator: ObservableObject {
         self.appCoordinator = appCoordinator
     }
     
-    func push(_ route: Route) throws {
+    private func push(_ route: Route) throws {
         path.append(route)
     }
     
-    func pop() throws {
+    private func pop() throws {
         guard !path.isEmpty else { return }
         path.removeLast()
     }
     
-    func present(_ route: Route) {
+    private func present(_ route: Route) {
         self.sheet = route
     }
     
-    func switchToTab(_ tab: Tab) {
+    private func switchToTab(_ tab: Tab) {
         appCoordinator.selectedTab = tab
+    }
+    
+    // HomeCoordinator & UpcomingViewCoordinator & SearchViewCoordinator
+    func didSelectTitle(_ title: Title) {
+        try? push(.titleDetails(title: title))
     }
 }
 

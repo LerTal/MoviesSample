@@ -8,12 +8,22 @@
 import SwiftUI
 internal import Combine
 
-class UpcomingViewModelImpl: UpcomingViewModel {
+class MockUpcomingViewCoordinator: UpcomingViewCoordinator {
+    func didSelectTitle(_ title: Title) {
+        print("Selected title: \(title.title)")
+    }
+}
+
+protocol UpcomingViewCoordinator: AnyObject {
+    func didSelectTitle(_ title: Title)
+}
+
+class MockUpcomingViewModel: UpcomingViewModel {
     @Published var titles: [Title] = []
     
-    private let coordinator: TabCoordinator
+    private let coordinator: UpcomingViewCoordinator
     
-    init(coordinator: TabCoordinator) {
+    init(coordinator: UpcomingViewCoordinator = MockUpcomingViewCoordinator()) {
         self.coordinator = coordinator
         fetchUpcomingTitles()
     }
@@ -23,7 +33,26 @@ class UpcomingViewModelImpl: UpcomingViewModel {
     }
         
     func didTapTitle(_ title: Title) {
-        print("\(#function) - \(title.title)")
+        coordinator.didSelectTitle(title)
+    }
+}
+
+class UpcomingViewModelImpl: UpcomingViewModel {
+    @Published var titles: [Title] = []
+    
+    private let coordinator: UpcomingViewCoordinator
+    
+    init(coordinator: UpcomingViewCoordinator) {
+        self.coordinator = coordinator
+        fetchUpcomingTitles()
+    }
+    
+    private func fetchUpcomingTitles() { // TODO: async
+        titles = Title.samples
+    }
+        
+    func didTapTitle(_ title: Title) {
+        coordinator.didSelectTitle(title)
     }
 }
 
@@ -75,8 +104,5 @@ struct UpcomingView<ViewModel: UpcomingViewModel>: View {
 }
 
 #Preview {
-    let viewModel = UpcomingViewModelImpl(
-        coordinator: TabCoordinator(appCoordinator: .init())
-    )
-    UpcomingView(viewModel: viewModel)
+    UpcomingView(viewModel: MockUpcomingViewModel())
 }
