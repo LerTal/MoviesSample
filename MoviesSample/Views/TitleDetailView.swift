@@ -6,9 +6,28 @@
 //
 
 import SwiftUI
+internal import Combine
 
-struct TitleDetailView: View {
-    let title: Title = Title.samples.first!
+class TitleDetailViewModelImpl: TitleDetailViewModel {
+    @Published var title: Title
+    
+    init(title: Title) {
+        self.title = title
+    }
+    
+    func back() {
+        print("\(#function)")
+    }
+}
+
+protocol TitleDetailViewModel: ObservableObject {
+    var title: Title { get }
+    
+    func back()
+}
+
+struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
+    @ObservedObject var viewModel: ViewModel
     let image = UIImage(named: "Jaws112")!
     
     var body: some View {
@@ -18,15 +37,15 @@ struct TitleDetailView: View {
                     .resizable()
                     .scaledToFit()
                 
-                Text(title.title)
+                Text(viewModel.title.title)
                     .font(.title2)
                     .bold()
                 
-                Text("\(title.year.formatted(.number.grouping(.never)))")
+                Text("\(viewModel.title.year.formatted(.number.grouping(.never)))")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 
-                Text(title.info)
+                Text(viewModel.title.info)
                     .padding(.top, 12)
             }
             .padding(.horizontal)
@@ -35,5 +54,5 @@ struct TitleDetailView: View {
 }
 
 #Preview {
-    TitleDetailView()
+    TitleDetailView(viewModel: TitleDetailViewModelImpl(title: Title.samples[3]))
 }
