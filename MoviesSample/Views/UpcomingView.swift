@@ -22,8 +22,9 @@ struct UpcomingView: View {
             ZStack {
                 HStack() {
                     Rectangle() // TODO: Image placeholder
+                        .fill(.blue)
                         .frame(width: 80)
-                        .background(.blue)
+                        .cornerRadius(8)
                     
                     VStack(alignment: .leading) {
                         Text(movie.title)
@@ -34,6 +35,7 @@ struct UpcomingView: View {
                             .foregroundColor(.primary)
                         Spacer()
                     }
+                    
                     Spacer()
                 }
                 
@@ -41,11 +43,14 @@ struct UpcomingView: View {
                     Spacer()
                     Image(systemName: "chevron.right")
                 }
+                
+                Button {
+                    print("tapped on \(movie.title)")
+                } label: {
+                    EmptyView()
+                }
             }
             .frame(height: 120)
-            .onTapGesture {
-                print("tapped on \(movie.title)")
-            }
         }
     }
 }
