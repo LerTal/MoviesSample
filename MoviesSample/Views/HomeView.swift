@@ -65,39 +65,38 @@ protocol HomeViewModel: ObservableObject {
 }
 
 struct HomeView<ViewModel: HomeViewModel>: View {
+    private let sectionSpacing: CGFloat = 25
     @ObservedObject var viewModel: ViewModel
-    
-    func spacerView() -> some View {
-        Spacer(minLength: 15.0)
-    }
     
     var body: some View {
         ScrollView {
-            VStack {
+            VStack(spacing: sectionSpacing) {
                 HorizontalListView(
                     title: viewModel.trendingMoviesTitle,
                     titles: viewModel.trendingMovies,
                     onSelect: viewModel.didSelectTrendingMovie
                 )
-                spacerView()
+                
                 HorizontalListView(
                     title: viewModel.trendingTVShowsTitle,
                     titles: viewModel.trendingTVShows,
                     onSelect: viewModel.didSelectTrendingTVShows
                 )
-                spacerView()
+                
                 HorizontalListView(
                     title: viewModel.topRatedMoviesTitle,
                     titles: viewModel.topRatedMovies,
                     onSelect: viewModel.didSelectTopRatedMovies
                 )
-                spacerView()
+                
                 HorizontalListView(
                     title: viewModel.topRatedTVShowsTitle,
                     titles: viewModel.topRatedTVShows,
                     onSelect: viewModel.didSelectTopRatedTVShows
                 )
             }
+            .padding(.horizontal, 5)
+            .padding(.top, sectionSpacing)
         }
     }
 }
@@ -114,10 +113,11 @@ struct HorizontalListView: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.title2)
                 .bold()
+            
             ScrollView(.horizontal) {
                 LazyHStack {
                     ForEach(titles) { titleItem in
@@ -135,7 +135,6 @@ struct HorizontalListView: View {
             }
             .frame(height: 120)
         }
-        .padding(5)
     }
 }
 
