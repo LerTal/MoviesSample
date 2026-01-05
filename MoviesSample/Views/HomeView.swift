@@ -6,27 +6,112 @@
 //
 
 import SwiftUI
+internal import Combine
 
-struct HomeView: View {
-    let spacerValue = 15.0
+class HomeViewModelImpl: HomeViewModel {
+    @Published var trendingMoviesTitle: String = "Trending Movies"
+    @Published var trendingTVShowsTitle: String = "Trending TV Shows"
+    @Published var topRatedMoviesTitle: String = "Top Rated Movies"
+    @Published var topRatedTVShowsTitle: String = "Top Rated TV Shows"
+    
+    @Published var trendingMovies: [Title] = []
+    @Published var trendingTVShows: [Title] = []
+    @Published var topRatedMovies: [Title] = []
+    @Published var topRatedTVShows: [Title] = []
+    
+    init() {
+        fetchData()
+    }
+    
+    func fetchData() {
+        trendingMovies = Title.samples
+        trendingTVShows = Title.samples
+        topRatedMovies = Title.samples
+        topRatedTVShows = Title.samples
+    }
+    
+    func didSelectTrendingMovie(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+    
+    func didSelectTrendingTVShows(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+    
+    func didSelectTopRatedMovies(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+    
+    func didSelectTopRatedTVShows(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+}
+
+protocol HomeViewModel: ObservableObject {
+    var trendingMoviesTitle: String { get }
+    var trendingTVShowsTitle: String { get }
+    var topRatedMoviesTitle: String { get }
+    var topRatedTVShowsTitle: String { get }
+    
+    var trendingMovies: [Title] { get }
+    var trendingTVShows: [Title] { get }
+    var topRatedMovies: [Title] { get }
+    var topRatedTVShows: [Title] { get }
+    
+    func didSelectTrendingMovie(_ title: Title)
+    func didSelectTrendingTVShows(_ title: Title)
+    func didSelectTopRatedMovies(_ title: Title)
+    func didSelectTopRatedTVShows(_ title: Title)
+}
+
+struct HomeView<ViewModel: HomeViewModel>: View {
+    @ObservedObject var viewModel: ViewModel
+    
+    func spacerView() -> some View {
+        Spacer(minLength: 15.0)
+    }
     
     var body: some View {
         ScrollView {
             VStack {
-                HorizontalList(title: "Trending Movies")
-                Spacer(minLength: spacerValue)
-                HorizontalList(title: "Trending TV Shows")
-                Spacer(minLength: spacerValue)
-                HorizontalList(title: "Top Rated Movies")
-                Spacer(minLength: spacerValue)
-                HorizontalList(title: "Top Rated TV Shows")
+                HorizontalListView(
+                    title: viewModel.trendingMoviesTitle,
+                    titles: viewModel.trendingMovies,
+                    onSelect: viewModel.didSelectTrendingMovie
+                )
+                spacerView()
+                HorizontalListView(
+                    title: viewModel.trendingTVShowsTitle,
+                    titles: viewModel.trendingTVShows,
+                    onSelect: viewModel.didSelectTrendingTVShows
+                )
+                spacerView()
+                HorizontalListView(
+                    title: viewModel.topRatedMoviesTitle,
+                    titles: viewModel.topRatedMovies,
+                    onSelect: viewModel.didSelectTopRatedMovies
+                )
+                spacerView()
+                HorizontalListView(
+                    title: viewModel.topRatedTVShowsTitle,
+                    titles: viewModel.topRatedTVShows,
+                    onSelect: viewModel.didSelectTopRatedTVShows
+                )
             }
         }
     }
 }
 
-struct HorizontalList:View {
+struct HorizontalListView: View {
     let title: String
+    let titles: [Title]
+    let onSelect: (Title) -> Void
+    
+    init(title: String, titles: [Title], onSelect: @escaping (Title) -> Void) {
+        self.title = title
+        self.titles = titles
+        self.onSelect = onSelect
+    }
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -35,16 +120,15 @@ struct HorizontalList:View {
                 .bold()
             ScrollView(.horizontal) {
                 LazyHStack {
-                    ForEach(1...10, id: \.self) { i in
+                    ForEach(titles) { titleItem in
                         ZStack {
-                            Text("Item \(i)")
+                            Text("\(titleItem.title)")
                         }
                         .frame(width: 100, height: 120)
                         .background(Color.blue)
                         .clipShape(.rect(cornerRadius: 12))
                         .onTapGesture {
-                            print("tapped item \(title)_\(i)")
-                            //TODO: add action
+                            onSelect(titleItem)
                         }
                     }
                 }
@@ -56,5 +140,5 @@ struct HorizontalList:View {
 }
 
 #Preview {
-    HomeView()
+    HomeView(viewModel: HomeViewModelImpl())
 }

@@ -6,19 +6,35 @@
 //
 
 import SwiftUI
+internal import Combine
 
-struct UpcomingView: View {
-    private let moceMovies: [Movie] = [
-        Movie(id: UUID().uuidString, title: "movie 1", year: 1999, imagePath: nil, info: "some info some info some info some info some info some info some info"),
-        Movie(id: UUID().uuidString, title: "movie 2", year: 2002, imagePath: nil, info: "some info some info some info some info some info some info some info"),
-        Movie(id: UUID().uuidString, title: "movie 3", year: 2013, imagePath: nil, info: "some info some info some info some info some info some info some info"),
-        Movie(id: UUID().uuidString, title: "movie 4", year: 1999, imagePath: nil, info: "some info some info some info some info some info some info some info"),
-        Movie(id: UUID().uuidString, title: "movie 5", year: 1987, imagePath: nil, info: "some info some info some info some info some info some info some info"),
-        Movie(id: UUID().uuidString, title: "movie 6", year: 1994, imagePath: nil, info: "some info some info some info some info some info some info some info")
-    ]
+class UpcomingViewModelImpl: UpcomingViewModel {
+    @Published var titles: [Title] = []
+    
+    init() {
+        fetchUpcomingTitles()
+    }
+    
+    private func fetchUpcomingTitles() { // TODO: async
+        titles = Title.samples
+    }
+        
+    func didTapTitle(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+}
+
+protocol UpcomingViewModel: ObservableObject {
+    var titles: [Title] { get }
+    
+    func didTapTitle(_ title: Title)
+}
+
+struct UpcomingView<ViewModel: UpcomingViewModel>: View {
+    @ObservedObject var viewModel: ViewModel
     
     var body: some View {
-        List(moceMovies) { movie in
+        List(viewModel.titles) { title in
             ZStack {
                 HStack() {
                     Rectangle() // TODO: Image placeholder
@@ -27,10 +43,10 @@ struct UpcomingView: View {
                         .cornerRadius(8)
                     
                     VStack(alignment: .leading) {
-                        Text(movie.title)
+                        Text(title.title)
                             .font(.headline)
                             .foregroundColor(.primary)
-                        Text("\(movie.year)")
+                        Text("\(title.year)")
                             .font(.headline)
                             .foregroundColor(.primary)
                         Spacer()
@@ -45,7 +61,7 @@ struct UpcomingView: View {
                 }
                 
                 Button {
-                    print("tapped on \(movie.title)")
+                    viewModel.didTapTitle(title)
                 } label: {
                     EmptyView()
                 }
@@ -56,5 +72,5 @@ struct UpcomingView: View {
 }
 
 #Preview {
-    UpcomingView()
+    UpcomingView(viewModel: UpcomingViewModelImpl())
 }

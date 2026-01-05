@@ -6,40 +6,63 @@
 //
 
 import SwiftUI
+internal import Combine
 
-struct SearchView: View {
+class SearchViewModelImpl: SearchViewModel {
+    @Published var titles: [Title] = []
+    
+    init() {
+        fetchTitles()
+    }
+    
+    func fetchTitles() {
+        titles = Title.samples
+    }
+    
+    func didSelectTitle(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
+    
+    func search(for text: String) {
+        print("\(#function) - \(text)")
+    }
+}
+
+protocol SearchViewModel: ObservableObject {
+    var titles: [Title] { get }
+    
+    func didSelectTitle(_ title: Title)
+    func search(for text: String)
+}
+
+struct SearchView<ViewModel: SearchViewModel>: View {
     let columns = Array(repeating: GridItem(.flexible()), count: 3)
     let image = UIImage(named: "Jaws112")!
-
-      var body: some View {
-          ScrollView {
-              LazyVGrid(columns: columns, spacing: 8) {
-                  ForEach(0x1f600...0x1f679, id: \.self) { value in
-                      VStack(spacing: 8) {
-                          Image(uiImage: image)
-                              .resizable()
-                              .scaledToFit()
-                      }
-                      .frame(maxWidth: .infinity)
-                      .aspectRatio(2.0 / 3.0, contentMode: .fit)
-                      .background(.blue)
-                      .cornerRadius(8)
-                      .onTapGesture {
-                          print("tapped on \(String(format: "%X", value))")
-                              //TODO: impliment action
-                      }
-                  }
-              }
-              .padding()
-          }
-      }
-
-       private func emoji(_ value: Int) -> String {
-           guard let scalar = UnicodeScalar(value) else { return "?" }
-           return String(Character(scalar))
-       }
+    @ObservedObject var viewModel: ViewModel
+    
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 8) {
+                ForEach(viewModel.titles) { title in
+                    VStack(spacing: 8) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                    }
+                    .frame(maxWidth: .infinity)
+                    .aspectRatio(2.0 / 3.0, contentMode: .fit)
+                    .background(.blue)
+                    .cornerRadius(8)
+                    .onTapGesture {
+                        viewModel.didSelectTitle(title)
+                    }
+                }
+            }
+            .padding()
+        }
+    }
 }
 
 #Preview {
-    SearchView()
+    SearchView(viewModel: SearchViewModelImpl())
 }

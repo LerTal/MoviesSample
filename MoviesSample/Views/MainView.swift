@@ -11,13 +11,13 @@ struct MainView: View {
     var body: some View {
         TabView {
             Tab("Home", systemImage: "house") {
-                HomeView()
+                HomeView(viewModel: HomeViewModelImpl())
             }
             Tab("Upcoming", systemImage: "play.circle") {
-                UpcomingView()
+                UpcomingView(viewModel: UpcomingViewModelImpl())
             }
             Tab("Search", systemImage: "magnifyingglass") {
-                SearchView()
+                SearchView(viewModel: SearchViewModelImpl())
             }
             Tab("Downloads", systemImage: "arrow.down.circle") {
                 DownloadsView()
