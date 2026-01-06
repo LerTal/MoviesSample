@@ -187,13 +187,28 @@ struct HorizontalListView: View {
                 LazyHStack {
                     ForEach(titles) { titleItem in
                         ZStack {
-                            Text("\(titleItem.title)")
-                            
-//                            Image(uiImage: ...) // TODO: change to image
+                            AsyncImage(url: URL(string: titleItem.posterPath ?? "")) { phase in
+                                switch phase {
+                                case .empty:
+                                    ProgressView()
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                default:
+                                    Image(systemName: "photo")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
                         .frame(width: 100, height: 120)
-                        .background(Color.blue)
                         .clipShape(.rect(cornerRadius: 12))
+                        .overlay(content: {
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(.black, style: StrokeStyle(lineWidth: 1))
+                        })
                         .onTapGesture {
                             onSelect(titleItem)
                         }

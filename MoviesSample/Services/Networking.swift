@@ -23,12 +23,17 @@ struct TitleDTO: Codable {
     let name: String?
     
     func getTitleObj() -> Title {
-        Title(
+        var fullPosterPath: String?
+        if let posterPath {
+            fullPosterPath = NetworkingConfig.share.baseImageURL + posterPath
+        }
+        
+        return Title(
             id: "\(id)",
             title: title ?? name ?? "????",
             releaseDate: releaseDate,
             info: overview,
-            posterPath: posterPath
+            posterPath: fullPosterPath
         )
     }
 }
@@ -68,13 +73,11 @@ enum NetworkingError: Error {
 
 protocol Networking {
     func fetch(type: MediaType, endpoint: Endpoint) async throws -> [Title]
-//    func fetchPoster(path: String) async throws -> Data?
 }
 
 struct NetworkingImpl: Networking {
     let apiKey = NetworkingConfig.share.apiKey
     let baseURL = NetworkingConfig.share.baseURL
-    let baseImageURL = NetworkingConfig.share.baseImageURL
     let urlsession: URLSession
     
     init(urlsession: URLSession = .shared) {
@@ -95,8 +98,6 @@ struct NetworkingImpl: Networking {
             throw NetworkingError.badResponseCode(code: statusCode)
         }
         
-//        print("\(String.init(data: data, encoding: .utf8))")
-        
         let jsonDecoder = JSONDecoder()
         jsonDecoder.keyDecodingStrategy = .convertFromSnakeCase
         do {
@@ -107,22 +108,6 @@ struct NetworkingImpl: Networking {
             throw NetworkingError.jsonDecodingError(error: error)
         }
     }
-    
-//    func fetchPoster(path: String) async throws -> Data? {
-//        let url = URL(string: baseImageURL + path)!
-//        let (data, urlResponse) = try await urlsession.data(from: url)
-//        
-//        guard let httpResponse = urlResponse as? HTTPURLResponse else {
-//            throw NetworkingError.invalidResponse
-//        }
-//        
-//        let statusCode = httpResponse.statusCode
-//        guard (200..<300).contains(statusCode) else {
-//            throw NetworkingError.badResponseCode(code: statusCode)
-//        }
-//        
-//        return data
-//    }
     
     //MARK: Private
     
