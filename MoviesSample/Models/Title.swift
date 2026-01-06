@@ -20,46 +20,59 @@ extension Title {
     static var samples: [Self] {
         [
             Self(
-                id: "1",
-                title: "Inception",
-                releaseDate: "10.02.2010",
-                info: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.",
-                posterPath: "inception.jpg"
+                id: "83533",
+                title: "Avatar: Fire and Ash",
+                releaseDate: "2025-12-17",
+                info: "In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na\'vi tribe led by the ruthless Varang. Jake\'s family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits.",
+                posterPath: "https://image.tmdb.org/t/p/w500/cf7hE1ifY4UNbS25tGnaTyyDrI2.jpg"
             ),
             Self(
-                id: "2",
-                title: "The Matrix",
-                releaseDate: "18.10.1999",
-                info: "A computer hacker learns about the true nature of his reality and his role within a group of rebels fighting to liberate it from the clutches of powerful entities.",
-                posterPath: "the-matrix.jpg"
+                id: "1252037",
+                title: "The Tank",
+                releaseDate: Optional("2025-09-18"),
+                info: Optional("A German Tiger tank crew is sent on a dangerous mission to rescue the missing officer Paul von Hardenburg from a top-secret bunker behind enemy lines. As they make their way through the lethal no-man\'s land, they must confront not only the enemy, but also their own fears and inner demons. Fueled by the Wehrmacht\'s methamphetamine, their mission increasingly becomes a journey into the heart of darkness."),
+                posterPath: Optional("https://image.tmdb.org/t/p/w500/65Jr1JAgWlu9em8zHhAfrNJJQBt.jpg")),
+            Self(
+                id: "1242898",
+                title: "Predator: Badlands",
+                releaseDate: "2025-11-05",
+                info: "Cast out from his clan, a young Predator finds an unlikely ally in a damaged android and embarks on a treacherous journey in search of the ultimate adversary.",
+                posterPath: "https://image.tmdb.org/t/p/w500/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg"
             ),
             Self(
-                id: "3",
-                title: "Interstellar",
-                releaseDate: "02.07.2014",
-                info: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival, revealing the dark secrets of the universe.",
-                posterPath: "interstellar.jpg"
+                id: "1084242",
+                title: "Zootopia 2",
+                releaseDate: "2025-11-26",
+                info: "After cracking the biggest case in Zootopia\'s history, rookie cops Judy Hopps and Nick Wilde find themselves on the twisting trail of a great mystery when Gary De\'Snake arrives and turns the animal metropolis upside down. To crack the case, Judy and Nick must go undercover to unexpected new parts of town, where their growing partnership is tested like never before.",
+                posterPath: "https://image.tmdb.org/t/p/w500/bjUWGw0Ao0qVWxagN3VCwBJHVo6.jpg"
             ),
-            Self (
-                id: "4",
-                title: "Parasite",
-                releaseDate: "23.01.2019",
-                info: "The wealthy industrialist Tony Stark is also secretly a genius and an heir to the Stark Industries fortune. He keeps it hidden from the public and even his closest allies.",
-                posterPath: "parasite.jpg"
+            Self(
+                id: "1511417",
+                title: "Bāhubali: The Epic",
+                releaseDate: "2025-10-29",
+                info: "When a mysterious child is found by a tribal couple near a roaring waterfall, they raise him as their own. As he grows, Sivudu is drawn to the world beyond the cliffs, where he discovers the ancient kingdom of Mahishmati, ruled by a cruel tyrant, haunted by rebellion, and bound to his past. What begins as a quest for love soon unravels a legacy of betrayal, sacrifice, and a forgotten prince.",
+                posterPath: "https://image.tmdb.org/t/p/w500/4sLSorDKKDN944kWngxgQlpdDeg.jpg"
             ),
-            Self (
-                id: "5",
-                title: "The Lion King",
-                releaseDate: "08.13.1994",
-                info: "A young lion prince flees his kingdom to find the one thing he was searching for his entire life: his father, the legendary King Mufasa.",
-                posterPath: "the-lion-king.jpg"
+            Self(
+                id: "1131759",
+                title: "Omniscient Reader: The Prophecy",
+                releaseDate: "2025-07-23",
+                info: "Kim Dok-ja, an ordinary man in his 20s, is the only reader of an obscure web novel titled \"Three Ways to Survive the Apocalypse\". After having read the last chapter, the novel suddenly becomes reality, and its omnipotent hero Yu Jung-hyeok appears before Kim. As the only person who knows how to survive in this world, Kim and his companions strive to save the world by writing his own, new ending.",
+                posterPath: "https://image.tmdb.org/t/p/w500/3R3dXO2nm8JyR5NG7SEfii7RzlV.jpg"
             ),
-            Self (
-                id: "6",
-                title: "The Godfather",
-                releaseDate: "01.19.1972",
-                info: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
-                posterPath: "the-godfather.jpg"
+            Self(
+                id: "1311031",
+                title: "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+                releaseDate: "2025-07-18",
+                info: "The Demon Slayer Corps are drawn into the Infinity Castle, where Tanjiro, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight as the final battle against Muzan Kibutsuji begins.",
+                posterPath: "https://image.tmdb.org/t/p/w500/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg"
+            ),
+            Self(
+                id: "628847",
+                title: "Trap House",
+                releaseDate: "2025-11-14",
+                info: "An undercover DEA agent and his partner embark on a game of cat and mouse with an audacious, and surprising group of thieves - their own rebellious teenagers, who have begun robbing from a dangerous cartel, using their parents\' tactics and top-secret intel to do it.",
+                posterPath: "https://image.tmdb.org/t/p/w500/6tpAPeuuqbVnYWWPoOLEDLSBU7a.jpg"
             )
         ]
     }
