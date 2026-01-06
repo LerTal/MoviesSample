@@ -10,9 +10,9 @@ import Foundation
 struct Title: Identifiable, Hashable {
     let id: String
     let title: String
-    let year: Int
-    let imagePath: String?
-    let info: String
+    let releaseDate: String?
+    let info: String?
+    let posterPath: String?
 }
 
 extension Title {
@@ -22,44 +22,44 @@ extension Title {
             Self(
                 id: "1",
                 title: "Inception",
-                year: 2010,
-                imagePath: "inception.jpg",
-                info: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO."
+                releaseDate: "10.02.2010",
+                info: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.",
+                posterPath: "inception.jpg"
             ),
             Self(
                 id: "2",
                 title: "The Matrix",
-                year: 1999,
-                imagePath: "the-matrix.jpg",
-                info: "A computer hacker learns about the true nature of his reality and his role within a group of rebels fighting to liberate it from the clutches of powerful entities."
+                releaseDate: "18.10.1999",
+                info: "A computer hacker learns about the true nature of his reality and his role within a group of rebels fighting to liberate it from the clutches of powerful entities.",
+                posterPath: "the-matrix.jpg"
             ),
             Self(
                 id: "3",
                 title: "Interstellar",
-                year: 2014,
-                imagePath: "interstellar.jpg",
-                info: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival, revealing the dark secrets of the universe."
+                releaseDate: "02.07.2014",
+                info: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival, revealing the dark secrets of the universe.",
+                posterPath: "interstellar.jpg"
             ),
             Self (
                 id: "4",
                 title: "Parasite",
-                year: 2019,
-                imagePath: "parasite.jpg",
-                info: "The wealthy industrialist Tony Stark is also secretly a genius and an heir to the Stark Industries fortune. He keeps it hidden from the public and even his closest allies."
+                releaseDate: "23.01.2019",
+                info: "The wealthy industrialist Tony Stark is also secretly a genius and an heir to the Stark Industries fortune. He keeps it hidden from the public and even his closest allies.",
+                posterPath: "parasite.jpg"
             ),
             Self (
                 id: "5",
                 title: "The Lion King",
-                year: 1994,
-                imagePath: "the-lion-king.jpg",
-                info: "A young lion prince flees his kingdom to find the one thing he was searching for his entire life: his father, the legendary King Mufasa."
+                releaseDate: "08.13.1994",
+                info: "A young lion prince flees his kingdom to find the one thing he was searching for his entire life: his father, the legendary King Mufasa.",
+                posterPath: "the-lion-king.jpg"
             ),
             Self (
                 id: "6",
                 title: "The Godfather",
-                year: 1972,
-                imagePath: "the-godfather.jpg",
-                info: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son."
+                releaseDate: "01.19.1972",
+                info: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
+                posterPath: "the-godfather.jpg"
             )
         ]
     }

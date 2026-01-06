@@ -1,0 +1,5 @@
+{
+    "BASE_URL" : "https://api.themoviedb.org",
+    "BASE_IMAGE_URL" : "https://image.tmdb.org/t/p/w500",
+    "API_KEY" : "40329286f98c656213e7f09b7f0253eb"
+}

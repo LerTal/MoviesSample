@@ -60,6 +60,7 @@ class MockHomeViewModel: HomeViewModel {
     }
 }
 
+@MainActor
 class HomeViewModelImpl: HomeViewModel {
     @Published var trendingMoviesTitle: String = "Trending Movies"
     @Published var trendingTVShowsTitle: String = "Trending TV Shows"
@@ -72,17 +73,26 @@ class HomeViewModelImpl: HomeViewModel {
     @Published var topRatedTVShows: [Title] = []
     
     private let coordinator: HomeViewCoordinator
+    private let titlesService: TitlesService
     
-    init(coordinator: HomeViewCoordinator) {
+    init(coordinator: HomeViewCoordinator, titlesService: TitlesService) {
         self.coordinator = coordinator
-        fetchData() // TODO: make real fetch
+        self.titlesService = titlesService
+        Task {
+            await fetchData()
+        }
     }
     
-    func fetchData() {
-        trendingMovies = Title.samples
-        trendingTVShows = Title.samples
-        topRatedMovies = Title.samples
-        topRatedTVShows = Title.samples
+    func fetchData() async {
+        async let trendingMoviesTask = titlesService.getTrendingMovies()
+        async let trendingTVShowsTask = titlesService.getTrendingTVShows()
+        async let topRatedMoviesTask = titlesService.getTopRatedMovies()
+        async let topRatedTVShowsTask = titlesService.getTopRatedTVShows()
+        
+        trendingMovies = (try? await trendingMoviesTask) ?? []
+        trendingTVShows = (try? await trendingTVShowsTask) ?? []
+        topRatedMovies = (try? await topRatedMoviesTask) ?? []
+        topRatedTVShows = (try? await topRatedTVShowsTask) ?? []
     }
     
     func didSelectTrendingMovie(_ title: Title) {
@@ -178,6 +188,8 @@ struct HorizontalListView: View {
                     ForEach(titles) { titleItem in
                         ZStack {
                             Text("\(titleItem.title)")
+                            
+//                            Image(uiImage: ...) // TODO: change to image
                         }
                         .frame(width: 100, height: 120)
                         .background(Color.blue)

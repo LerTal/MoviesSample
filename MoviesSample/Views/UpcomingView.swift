@@ -78,9 +78,11 @@ struct UpcomingView<ViewModel: UpcomingViewModel>: View {
                         Text(title.title)
                             .font(.headline)
                             .foregroundColor(.primary)
-                        Text("\(title.year)")
-                            .font(.headline)
-                            .foregroundColor(.primary)
+                        if let releaseDate = title.releaseDate {
+                            Text(releaseDate)
+                                .font(.headline)
+                                .foregroundColor(.primary)
+                        }
                         Spacer()
                     }
                     

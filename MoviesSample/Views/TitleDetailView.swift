@@ -43,11 +43,11 @@ struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
                     .font(.title2)
                     .bold()
                 
-                Text("\(viewModel.title.year.formatted(.number.grouping(.never)))")
+                Text(viewModel.title.releaseDate ?? "--")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 
-                Text(viewModel.title.info)
+                Text(viewModel.title.info ?? "--")
                     .padding(.top, 12)
             }
             .padding(.horizontal)

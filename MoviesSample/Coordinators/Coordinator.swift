@@ -88,13 +88,15 @@ class TabCoordinator: ObservableObject, HomeViewCoordinator, UpcomingViewCoordin
 
 struct CoordinatorView: View {
     @StateObject var appCoordinator: AppCoordinator
+    let titlesService = TitlesServiceImpl()
     
     var body: some View {
         TabView(selection: $appCoordinator.selectedTab) {
             ForEach(Tab.allCases, id: \.self) { tab in
                 TabWrapperView(
                     tab: tab,
-                    tabCoordinator: appCoordinator.coordinator(for: tab)
+                    tabCoordinator: appCoordinator.coordinator(for: tab),
+                    titlesService: titlesService
                 )
                 .tabItem {
                     Label(tab.title, systemImage: tab.icon)
@@ -108,13 +110,17 @@ struct CoordinatorView: View {
 struct TabWrapperView: View {
     let tab: Tab
     @ObservedObject var tabCoordinator: TabCoordinator
+    let titlesService: TitlesService
     
     var body: some View {
         NavigationStack(path: $tabCoordinator.path) {
             Group {
                 switch tab {
                 case .home:
-                    let homeViewModel = HomeViewModelImpl(coordinator: tabCoordinator)
+                    let homeViewModel = HomeViewModelImpl(
+                        coordinator: tabCoordinator,
+                        titlesService: titlesService
+                    )
                     HomeView(viewModel: homeViewModel)
                 case .search:
                     let searchViewModel = SearchViewModelImpl(coordinator: tabCoordinator)
