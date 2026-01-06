@@ -79,9 +79,7 @@ class SearchViewModelImpl: SearchViewModel {
             .sink { [weak self] showMovies in
                 self?.screenTitle = showMovies ? "Movie Search" : "TV Show Search"
                 self?.type = showMovies ? .movie : .tv
-                Task {
-                    Task { await self?.fetchTitles() }
-                }
+                Task { await self?.fetchTitles() }
             }
             .store(in: &cancellables)
     }
@@ -120,7 +118,11 @@ struct SearchView<ViewModel: SearchViewModel>: View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(viewModel.titles) { title in
-                    VStack(spacing: 8) {
+                    ZStack() {
+                        Rectangle()
+                            .fill(Color.clear)
+                            .aspectRatio(2.0 / 3.0, contentMode: .fit)
+                        
                         AsyncImage(url: URL(string: title.posterPath ?? "")) { phase in
                             switch phase {
                             case .empty:
@@ -143,8 +145,6 @@ struct SearchView<ViewModel: SearchViewModel>: View {
                             }
                         }
                     }
-                    .frame(maxWidth: .infinity)
-                    .aspectRatio(2.0 / 3.0, contentMode: .fit)
                     .cornerRadius(8)
                     .onTapGesture {
                         viewModel.didSelectTitle(title)
