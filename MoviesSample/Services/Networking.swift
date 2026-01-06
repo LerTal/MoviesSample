@@ -21,6 +21,7 @@ struct TitleDTO: Codable {
     let overview: String?
     let posterPath: String?
     let name: String?
+    let firstAirDate: String?
     
     func getTitleObj() -> Title {
         var fullPosterPath: String?
@@ -31,7 +32,7 @@ struct TitleDTO: Codable {
         return Title(
             id: "\(id)",
             title: title ?? name ?? "????",
-            releaseDate: releaseDate,
+            releaseDate: releaseDate ?? firstAirDate,
             info: overview,
             posterPath: fullPosterPath
         )

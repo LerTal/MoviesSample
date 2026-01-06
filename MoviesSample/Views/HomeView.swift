@@ -84,10 +84,10 @@ class HomeViewModelImpl: HomeViewModel {
     }
     
     func fetchData() async {
-        async let trendingMoviesTask = titlesService.getTrendingMovies()
-        async let trendingTVShowsTask = titlesService.getTrendingTVShows()
-        async let topRatedMoviesTask = titlesService.getTopRatedMovies()
-        async let topRatedTVShowsTask = titlesService.getTopRatedTVShows()
+        async let trendingMoviesTask = titlesService.getTrendingTitles(type: .movie)
+        async let trendingTVShowsTask = titlesService.getTrendingTitles(type: .tv)
+        async let topRatedMoviesTask = titlesService.getTopRatedTitles(type: .movie)
+        async let topRatedTVShowsTask = titlesService.getTopRatedTitles(type: .tv)
         
         trendingMovies = (try? await trendingMoviesTask) ?? []
         trendingTVShows = (try? await trendingTVShowsTask) ?? []

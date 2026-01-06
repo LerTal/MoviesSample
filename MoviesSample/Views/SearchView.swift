@@ -21,6 +21,8 @@ protocol SearchViewCoordinator: AnyObject {
 class MockSearchViewModel: SearchViewModel {
     @Published var titles: [Title] = []
     @Published var searchText: String = ""
+    @Published var screenTitle: String = "Movie Search"
+    @Published var showMovies: Bool = true
     
     private let coordinator: SearchViewCoordinator
     
@@ -35,12 +37,16 @@ class MockSearchViewModel: SearchViewModel {
     
     func didSelectTitle(_ title: Title) {
         print("\(#function) - \(title.title)")
+        titles = Title.samples.reversed()
     }
 }
 
 class SearchViewModelImpl: SearchViewModel {
     @Published var titles: [Title] = []
     @Published var searchText: String = ""
+    @Published var screenTitle: String = "Movie Search"
+    @Published var showMovies: Bool = true
+    var type: MediaType = .movie
     
     private let coordinator: SearchViewCoordinator
     private let titlesService: TitlesService
@@ -68,10 +74,20 @@ class SearchViewModelImpl: SearchViewModel {
                 }
             }
             .store(in: &cancellables)
+        
+        $showMovies
+            .sink { [weak self] showMovies in
+                self?.screenTitle = showMovies ? "Movie Search" : "TV Show Search"
+                self?.type = showMovies ? .movie : .tv
+                Task {
+                    Task { await self?.fetchTitles() }
+                }
+            }
+            .store(in: &cancellables)
     }
     
     func fetchTitles() async {
-        titles = (try? await titlesService.getTrendingMovies()) ?? []
+        titles = (try? await titlesService.getTrendingTitles(type: type) ) ?? []
     }
     
     func didSelectTitle(_ title: Title) {
@@ -82,7 +98,7 @@ class SearchViewModelImpl: SearchViewModel {
     func search(for text: String) {
         print("\(#function) - \(text)")
         Task {
-            titles = (try? await titlesService.searchMovies(title: text)) ?? []
+            titles = (try? await titlesService.searchTitles(type: type, name: text)) ?? []
         }
     }
 }
@@ -90,6 +106,8 @@ class SearchViewModelImpl: SearchViewModel {
 protocol SearchViewModel: ObservableObject {
     var titles: [Title] { get }
     var searchText: String { get set }
+    var screenTitle: String { get }
+    var showMovies: Bool { get set }
     
     func didSelectTitle(_ title: Title)
 }
@@ -136,6 +154,16 @@ struct SearchView<ViewModel: SearchViewModel>: View {
             .padding()
         }
         .searchable(text: $viewModel.searchText, placement: .automatic)
+        .navigationTitle(viewModel.screenTitle)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    viewModel.showMovies.toggle()
+                } label: {
+                    Image(systemName: viewModel.showMovies ? "movieclapper" : "tv")
+                }
+            }
+        }
     }
 }
 
