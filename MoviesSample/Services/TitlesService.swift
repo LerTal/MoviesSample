@@ -11,6 +11,7 @@ protocol TitlesService {
     func getTopRatedMovies() async throws -> [Title]
     func getTopRatedTVShows() async throws -> [Title]
     func getUpcomingTitles() async throws -> [Title]
+    func searchMovies(title: String) async throws -> [Title]
 }
 
 class MockTitlesService: TitlesService {
@@ -32,6 +33,10 @@ class MockTitlesService: TitlesService {
     }
     
     func getUpcomingTitles() async throws -> [Title] {
+        Title.samples
+    }
+    
+    func searchMovies(title: String) async throws -> [Title] {
         Title.samples
     }
 }
@@ -92,5 +97,9 @@ class TitlesServiceImpl: TitlesService {
             print("\(#function)   Error fetching data: \(error)")
             fatalError() // TODO: update to error
         }
+    }
+    
+    func searchMovies(title: String) async throws -> [Title] {
+        try await networking.fetch(type: .movie, endpoint: .search(title))
     }
 }

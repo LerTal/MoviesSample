@@ -20,6 +20,7 @@ protocol SearchViewCoordinator: AnyObject {
 
 class MockSearchViewModel: SearchViewModel {
     @Published var titles: [Title] = []
+    @Published var searchText: String = ""
     
     private let coordinator: SearchViewCoordinator
     
@@ -35,45 +36,66 @@ class MockSearchViewModel: SearchViewModel {
     func didSelectTitle(_ title: Title) {
         print("\(#function) - \(title.title)")
     }
-    
-    func search(for text: String) {
-        print("\(#function) - \(text)")
-    }
 }
 
 class SearchViewModelImpl: SearchViewModel {
     @Published var titles: [Title] = []
+    @Published var searchText: String = ""
     
     private let coordinator: SearchViewCoordinator
+    private let titlesService: TitlesService
     
-    init(coordinator: SearchViewCoordinator) {
+    private var cancellables = Set<AnyCancellable>()
+    
+    init(coordinator: SearchViewCoordinator, titlesService: TitlesService) {
         self.coordinator = coordinator
-        fetchTitles()
+        self.titlesService = titlesService
+        binds()
+        Task {
+            await fetchTitles()
+        }
     }
     
-    func fetchTitles() {
-        titles = Title.samples
+    func binds() {
+        $searchText
+            .removeDuplicates()
+            .debounce(for: .milliseconds(400), scheduler: RunLoop.main)
+            .sink { [weak self] text in
+                if text.isEmpty {
+                    Task { await self?.fetchTitles() }
+                } else {
+                    self?.search(for: text)
+                }
+            }
+            .store(in: &cancellables)
+    }
+    
+    func fetchTitles() async {
+        titles = (try? await titlesService.getTrendingMovies()) ?? []
     }
     
     func didSelectTitle(_ title: Title) {
         print("\(#function) - \(title.title)")
+        coordinator.didSelectTitle(title)
     }
     
     func search(for text: String) {
         print("\(#function) - \(text)")
+        Task {
+            titles = (try? await titlesService.searchMovies(title: text)) ?? []
+        }
     }
 }
 
 protocol SearchViewModel: ObservableObject {
     var titles: [Title] { get }
+    var searchText: String { get set }
     
     func didSelectTitle(_ title: Title)
-    func search(for text: String)
 }
 
 struct SearchView<ViewModel: SearchViewModel>: View {
     let columns = Array(repeating: GridItem(.flexible()), count: 3)
-    let image = UIImage(named: "Jaws112")!
     @StateObject var viewModel: ViewModel
     
     var body: some View {
@@ -81,13 +103,30 @@ struct SearchView<ViewModel: SearchViewModel>: View {
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(viewModel.titles) { title in
                     VStack(spacing: 8) {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFit()
+                        AsyncImage(url: URL(string: title.posterPath ?? "")) { phase in
+                            switch phase {
+                            case .empty:
+                                ProgressView()
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .scaledToFit()
+                            case .failure(let error):
+                                let _ = print(error)
+                                Image(systemName: "photo")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .foregroundStyle(.secondary)
+                            @unknown default:
+                                Image(systemName: "photo")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     .aspectRatio(2.0 / 3.0, contentMode: .fit)
-                    .background(.blue)
                     .cornerRadius(8)
                     .onTapGesture {
                         viewModel.didSelectTitle(title)
@@ -96,6 +135,7 @@ struct SearchView<ViewModel: SearchViewModel>: View {
             }
             .padding()
         }
+        .searchable(text: $viewModel.searchText, placement: .automatic)
     }
 }
 

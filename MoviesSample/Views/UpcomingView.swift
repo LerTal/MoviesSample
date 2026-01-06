@@ -20,6 +20,7 @@ protocol UpcomingViewCoordinator: AnyObject {
 
 class MockUpcomingViewModel: UpcomingViewModel {
     @Published var titles: [Title] = []
+    var screenTitle: String = "Upcoming Movies"
     
     private let coordinator: UpcomingViewCoordinator
     
@@ -39,16 +40,21 @@ class MockUpcomingViewModel: UpcomingViewModel {
 
 class UpcomingViewModelImpl: UpcomingViewModel {
     @Published var titles: [Title] = []
+    var screenTitle: String = "Upcoming Movies"
     
     private let coordinator: UpcomingViewCoordinator
+    private let titlesService: TitlesService
     
-    init(coordinator: UpcomingViewCoordinator) {
+    init(coordinator: UpcomingViewCoordinator, titlesService: TitlesService) {
         self.coordinator = coordinator
-        fetchUpcomingTitles()
+        self.titlesService = titlesService
+        Task {
+            await fetchUpcomingTitles()
+        }
     }
     
-    private func fetchUpcomingTitles() { // TODO: async
-        titles = Title.samples
+    private func fetchUpcomingTitles() async {
+        titles = (try? await titlesService.getUpcomingTitles()) ?? []
     }
         
     func didTapTitle(_ title: Title) {
@@ -58,6 +64,7 @@ class UpcomingViewModelImpl: UpcomingViewModel {
 
 protocol UpcomingViewModel: ObservableObject {
     var titles: [Title] { get }
+    var screenTitle: String { get }
     
     func didTapTitle(_ title: Title)
 }
@@ -69,10 +76,15 @@ struct UpcomingView<ViewModel: UpcomingViewModel>: View {
         List(viewModel.titles) { title in
             ZStack {
                 HStack() {
-                    Rectangle() // TODO: Image placeholder
-                        .fill(.blue)
-                        .frame(width: 80)
-                        .cornerRadius(8)
+                    AsyncImage(url: URL(string: title.posterPath ?? "")) { image in
+                        image
+                            .resizable()
+                            .scaledToFit()
+                    } placeholder: {
+                        ProgressView()
+                    }
+                    .frame(width: 80)
+                    .cornerRadius(8)
                     
                     VStack(alignment: .leading) {
                         Text(title.title)
@@ -80,8 +92,8 @@ struct UpcomingView<ViewModel: UpcomingViewModel>: View {
                             .foregroundColor(.primary)
                         if let releaseDate = title.releaseDate {
                             Text(releaseDate)
-                                .font(.headline)
-                                .foregroundColor(.primary)
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
                         }
                         Spacer()
                     }
@@ -102,6 +114,7 @@ struct UpcomingView<ViewModel: UpcomingViewModel>: View {
             }
             .frame(height: 120)
         }
+        .navigationTitle(viewModel.screenTitle)
     }
 }
 

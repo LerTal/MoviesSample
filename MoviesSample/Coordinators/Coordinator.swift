@@ -123,10 +123,16 @@ struct TabWrapperView: View {
                     )
                     HomeView(viewModel: homeViewModel)
                 case .search:
-                    let searchViewModel = SearchViewModelImpl(coordinator: tabCoordinator)
+                    let searchViewModel = SearchViewModelImpl(
+                        coordinator: tabCoordinator,
+                        titlesService: titlesService
+                    )
                     SearchView(viewModel: searchViewModel)
                 case .upcoming:
-                    let upcomingViewModel = UpcomingViewModelImpl(coordinator: tabCoordinator)
+                    let upcomingViewModel = UpcomingViewModelImpl(
+                        coordinator: tabCoordinator,
+                        titlesService: titlesService
+                    )
                     UpcomingView(viewModel: upcomingViewModel)
                 case .downloads:
                     DownloadsView()

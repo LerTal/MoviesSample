@@ -30,14 +30,17 @@ protocol TitleDetailViewModel: ObservableObject {
 
 struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
     @StateObject var viewModel: ViewModel
-    let image = UIImage(named: "Jaws112")!
     
     var body: some View {
         ScrollView {
             VStack(spacing: 4) {
-                Image(uiImage: image)
+                AsyncImage(url: URL(string: viewModel.title.posterPath ?? "")) { image in
+                image
                     .resizable()
                     .scaledToFit()
+                } placeholder: {
+                    ProgressView()
+                }
                 
                 Text(viewModel.title.title)
                     .font(.title2)
