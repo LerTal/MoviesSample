@@ -7,29 +7,58 @@
 
 import SwiftUI
 internal import Combine
+import SwiftData
+
+class MockTitleDetailViewModel: TitleDetailViewModel {
+    @Published var title: Title
+    private let coordinator: TabCoordinator
+    
+    init() {
+        self.title = Title.samples[3]
+        self.coordinator = TabCoordinator(appCoordinator: .init())
+    }
+    
+    func save(using context: ModelContext) {
+        print("\(#function) - \(title.title)")
+    }
+    func save() {
+        print("\(#function) - \(title.title)")
+    }
+    
+    func setContext(_ context: ModelContext) {
+        print("\(#function)")
+    }
+}
 
 class TitleDetailViewModelImpl: TitleDetailViewModel {
     @Published var title: Title
     private let coordinator: TabCoordinator
+    private var context: ModelContext?
     
     init(title: Title, coordinator: TabCoordinator) {
         self.title = title
         self.coordinator = coordinator
     }
     
-    func back() {
-        print("\(#function)")
+    func save() {
+        context?.insert(title)
+    }
+
+    func setContext(_ context: ModelContext) {
+        self.context = context
     }
 }
 
 protocol TitleDetailViewModel: ObservableObject {
     var title: Title { get }
     
-    func back()
+    func save()
+    func setContext(_ context: ModelContext)
 }
 
 struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
     @StateObject var viewModel: ViewModel
+    @Environment(\.modelContext) private var context
     
     var body: some View {
         ScrollView {
@@ -55,13 +84,21 @@ struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
             }
             .padding(.horizontal)
         }
+        .toolbar {
+            Button {
+                viewModel.save()
+                // TODO: maybe show popup
+                // TODO: maybe navigate back
+            } label: {
+                Text("Save")
+            }
+        }
+        .onAppear() {
+            viewModel.setContext(context)
+        }
     }
 }
 
 #Preview {
-    let viewModel = TitleDetailViewModelImpl(
-        title: Title.samples[3],
-        coordinator: TabCoordinator(appCoordinator: .init())
-    )
-    TitleDetailView(viewModel: viewModel)
+    TitleDetailView(viewModel: MockTitleDetailViewModel())
 }

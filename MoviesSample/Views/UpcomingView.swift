@@ -20,8 +20,7 @@ protocol UpcomingViewCoordinator: AnyObject {
 
 class MockUpcomingViewModel: UpcomingViewModel {
     @Published var titles: [Title] = []
-    var screenTitle: String = "Upcoming Movies"
-    
+    private(set) var screenTitle: String = "Upcoming Movies"
     private let coordinator: UpcomingViewCoordinator
     
     init(coordinator: UpcomingViewCoordinator = MockUpcomingViewCoordinator()) {
@@ -29,7 +28,7 @@ class MockUpcomingViewModel: UpcomingViewModel {
         fetchUpcomingTitles()
     }
     
-    private func fetchUpcomingTitles() { // TODO: async
+    private func fetchUpcomingTitles() {
         titles = Title.samples
     }
         
@@ -40,8 +39,7 @@ class MockUpcomingViewModel: UpcomingViewModel {
 
 class UpcomingViewModelImpl: UpcomingViewModel {
     @Published var titles: [Title] = []
-    var screenTitle: String = "Upcoming Movies"
-    
+    private(set) var screenTitle: String = "Upcoming Movies"
     private let coordinator: UpcomingViewCoordinator
     private let titlesService: TitlesService
     

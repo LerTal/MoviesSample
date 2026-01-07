@@ -111,7 +111,7 @@ protocol SearchViewModel: ObservableObject {
 }
 
 struct SearchView<ViewModel: SearchViewModel>: View {
-    let columns = Array(repeating: GridItem(.flexible()), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible()), count: 3)
     @StateObject var viewModel: ViewModel
     
     var body: some View {

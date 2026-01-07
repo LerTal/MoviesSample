@@ -54,7 +54,7 @@ class AppCoordinator: ObservableObject {
     }
 }
 
-class TabCoordinator: ObservableObject, HomeViewCoordinator, UpcomingViewCoordinator, SearchViewCoordinator {
+class TabCoordinator: ObservableObject, HomeViewCoordinator, UpcomingViewCoordinator, SearchViewCoordinator, DwonloadsViewCoordinator {
     @Published var path = NavigationPath()
     @Published var sheet: Route?
     
@@ -80,7 +80,7 @@ class TabCoordinator: ObservableObject, HomeViewCoordinator, UpcomingViewCoordin
         appCoordinator.selectedTab = tab
     }
     
-    // HomeCoordinator & UpcomingViewCoordinator & SearchViewCoordinator
+    // HomeCoordinator & UpcomingViewCoordinator & SearchViewCoordinator & DwonloadsViewCoordinator
     func didSelectTitle(_ title: Title) {
         try? push(.titleDetails(title: title))
     }
@@ -135,7 +135,10 @@ struct TabWrapperView: View {
                     )
                     UpcomingView(viewModel: upcomingViewModel)
                 case .downloads:
-                    DownloadsView()
+                    let downloadsViewModel = DownloadsViewModelImpl(
+                        coordinator: tabCoordinator
+                    )
+                    DownloadsView(viewModel: downloadsViewModel)
                 }
             }
             .navigationDestination(for: Route.self) { route in

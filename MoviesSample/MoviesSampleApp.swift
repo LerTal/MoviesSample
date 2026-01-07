@@ -7,6 +7,8 @@
 
 import SwiftUI
 internal import Combine
+import SwiftData
+
 
 @main
 struct MoviesSampleApp: App {
@@ -18,5 +20,6 @@ struct MoviesSampleApp: App {
             
             CoordinatorView(appCoordinator: appCoordinator)
         }
+        .modelContainer(for: Title.self)
     }
 }
