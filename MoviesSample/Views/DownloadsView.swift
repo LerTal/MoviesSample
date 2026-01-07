@@ -13,10 +13,14 @@ class MockDownloadsViewCoordinator: DwonloadsViewCoordinator {
     func didSelectTitle(_ title: Title) {
         print("\(#function) - \(title.title)")
     }
+    func didSaveTitle(_ title: Title) {
+        print("\(#function) - \(title.title)")
+    }
 }
 
 protocol DwonloadsViewCoordinator: AnyObject {
     func didSelectTitle(_ title: Title)
+    func didSaveTitle(_ title: Title)
 }
 
 class MockDownloadsViewModel: DownloadsViewModel {

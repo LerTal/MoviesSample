@@ -42,6 +42,7 @@ class TitleDetailViewModelImpl: TitleDetailViewModel {
     
     func save() {
         databaseManager?.save(title)
+        coordinator.didSaveTitle(title)
     }
 
     func setContext(_ context: ModelContext) {
@@ -87,8 +88,6 @@ struct TitleDetailView<ViewModel: TitleDetailViewModel>: View {
         .toolbar {
             Button {
                 viewModel.save()
-                // TODO: maybe show popup
-                // TODO: maybe navigate back
             } label: {
                 Text("Save")
             }

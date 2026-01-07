@@ -84,6 +84,10 @@ class TabCoordinator: ObservableObject, HomeViewCoordinator, UpcomingViewCoordin
     func didSelectTitle(_ title: Title) {
         try? push(.titleDetails(title: title))
     }
+    
+    func didSaveTitle(_ title: Title) {
+        try? pop()
+    }
 }
 
 struct CoordinatorView: View {
