@@ -45,7 +45,7 @@ class TitleDetailViewModelImpl: TitleDetailViewModel {
     }
 
     func setContext(_ context: ModelContext) {
-        databaseManager = TitleDatabaseManager(context: context)
+        databaseManager = TitleDatabaseManagerImpl(context: context)
     }
 }
 

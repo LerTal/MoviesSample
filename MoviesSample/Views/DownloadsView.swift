@@ -59,7 +59,7 @@ class DownloadsViewModelImpl: DownloadsViewModel {
     }
 
     func setContext(_ context: ModelContext) {
-        databaseManager = TitleDatabaseManager(context: context)
+        databaseManager = TitleDatabaseManagerImpl(context: context)
         fetch()
     }
 

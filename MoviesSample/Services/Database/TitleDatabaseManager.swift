@@ -8,8 +8,14 @@
 import Foundation
 import SwiftData
 
+protocol TitleDatabaseManager {
+    func fetchAll() -> [Title]
+    func save(_ title: Title)
+    func delete(_ title: Title)
+}
+
 @MainActor
-class TitleDatabaseManager {
+class TitleDatabaseManagerImpl: TitleDatabaseManager {
     private let context: ModelContext
 
     init(context: ModelContext) {
