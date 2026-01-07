@@ -20,6 +20,6 @@ struct MoviesSampleApp: App {
             
             CoordinatorView(appCoordinator: appCoordinator)
         }
-        .modelContainer(for: Title.self)
+        .modelContainer(for: TitleModel.self)
     }
 }

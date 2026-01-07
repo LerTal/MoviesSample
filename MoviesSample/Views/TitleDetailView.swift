@@ -33,7 +33,7 @@ class MockTitleDetailViewModel: TitleDetailViewModel {
 class TitleDetailViewModelImpl: TitleDetailViewModel {
     @Published var title: Title
     private let coordinator: TabCoordinator
-    private var context: ModelContext?
+    private var databaseManager: TitleDatabaseManager?
     
     init(title: Title, coordinator: TabCoordinator) {
         self.title = title
@@ -41,11 +41,11 @@ class TitleDetailViewModelImpl: TitleDetailViewModel {
     }
     
     func save() {
-        context?.insert(title)
+        databaseManager?.save(title)
     }
 
     func setContext(_ context: ModelContext) {
-        self.context = context
+        databaseManager = TitleDatabaseManager(context: context)
     }
 }
 

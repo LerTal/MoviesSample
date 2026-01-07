@@ -8,9 +8,8 @@
 import Foundation
 import SwiftData
 
-
 @Model
-final class Title: Identifiable, Hashable, Sendable {
+final class TitleModel {
     var id: String
     var title: String
     var releaseDate: String?
@@ -24,6 +23,26 @@ final class Title: Identifiable, Hashable, Sendable {
         self.info = info
         self.posterPath = posterPath
     }
+    
+    init(from: Title) {
+        self.id = from.id
+        self.title = from.title
+        self.releaseDate = from.releaseDate
+        self.info = from.info
+        self.posterPath = from.posterPath
+    }
+    
+    func getTitle() -> Title {
+        .init(id: id, title: title, releaseDate: releaseDate, info: info, posterPath: posterPath)
+    }
+}
+
+struct Title: Identifiable, Hashable, Sendable {
+    var id: String
+    var title: String
+    var releaseDate: String?
+    var info: String?
+    var posterPath: String?
 }
 
 extension Title {

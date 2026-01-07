@@ -43,7 +43,7 @@ class MockDownloadsViewModel: DownloadsViewModel {
 class DownloadsViewModelImpl: DownloadsViewModel {
     @Published var titles: [Title] = []
     private let coordinator: DwonloadsViewCoordinator
-    private var context: ModelContext?
+    private var databaseManager: TitleDatabaseManager?
     
     init(coordinator: DwonloadsViewCoordinator) {
         self.coordinator = coordinator
@@ -54,20 +54,17 @@ class DownloadsViewModelImpl: DownloadsViewModel {
     }
     
     func didTapDelete(_ title: Title) {
-        print("\(#function) - \(title.title)")
-        context?.delete(title)
+        databaseManager?.delete(title)
         fetch()
     }
 
     func setContext(_ context: ModelContext) {
-        self.context = context
+        databaseManager = TitleDatabaseManager(context: context)
         fetch()
     }
 
     func fetch() {
-        guard let context else { return }
-        let descriptor = FetchDescriptor<Title>(sortBy: [.init(\.title)])
-        titles = (try? context.fetch(descriptor)) ?? []
+        titles = databaseManager?.fetchAll() ?? []
     }
 }
 
